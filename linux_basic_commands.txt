@@ -1,0 +1,198 @@
+==================================================
+                EXPERIMENT NO. 2
+        TO STUDY BASIC LINUX COMMANDS
+==================================================
+
+EXPERIMENT NO: 2
+
+AIM:
+To study basic Linux commands.
+
+OBJECTIVES:
+1. To understand and apply basic Linux commands.
+
+SOFTWARE USED:
+Oracle VirtualBox / Ubuntu 20.04
+
+--------------------------------------------------
+THEORY:
+Linux is an open-source operating system that allows users to interact with the system using commands in the terminal. These commands help perform operations like file handling, directory navigation, process management, and more.
+
+--------------------------------------------------
+COMMANDS:
+
+1) date
+Description:
+Displays the current system date and time.
+Example:
+$ date
+
+--------------------------------------------------
+2) cal
+Description:
+Displays the calendar with the current date highlighted.
+Example:
+$ cal
+
+--------------------------------------------------
+3) pwd
+Description:
+Displays the full path of the current working directory.
+Example:
+$ pwd
+
+--------------------------------------------------
+4) cd (Change Directory)
+Description:
+Used to switch between directories.
+
+Examples:
+cd          → Moves to home directory
+cd /        → Moves to root directory
+cd /etc     → Moves to /etc directory
+cd ../      → Moves one directory back
+
+--------------------------------------------------
+5) mkdir and rmdir
+Description:
+mkdir → Creates a directory
+rmdir → Deletes an empty directory
+rm -r → Deletes directory with contents
+
+Examples:
+mkdir mydir
+rmdir mydir
+rm -r mydir
+
+--------------------------------------------------
+6) ls
+Description:
+Lists files and directories.
+
+Options:
+ls        → List files
+ls -l     → Long listing format
+ls -a     → Show hidden files
+ls -R     → Recursive listing
+ls -t     → Sort by time
+ls -r     → Reverse order
+
+Examples:
+ls
+ls -l
+ls -lt
+ls /etc
+
+--------------------------------------------------
+7) man
+Description:
+Displays manual/help page of a command.
+
+Examples:
+man ls
+man cat
+
+--------------------------------------------------
+8) cp
+Description:
+Copies files.
+
+Example:
+cp file1 file2
+
+--------------------------------------------------
+9) mv
+Description:
+Moves or renames files.
+
+Example:
+mv file1 file2
+
+--------------------------------------------------
+10) rm
+Description:
+Deletes files.
+
+Examples:
+rm file.txt
+rm -i file.txt
+rm abc*
+
+--------------------------------------------------
+11) wc
+Description:
+Counts lines, words, and characters.
+
+Options:
+-l → lines
+-w → words
+-c → characters
+
+Example:
+wc file.txt
+
+--------------------------------------------------
+12) file
+Description:
+Displays type of file.
+
+Example:
+file file.txt
+
+--------------------------------------------------
+13) cat
+Description:
+Used to create, display, and combine files.
+
+Examples:
+cat > file.txt          → Create file
+cat file.txt            → Display content
+cat f1 f2 > f3          → Merge files
+cat /dev/null > file    → Clear file
+
+--------------------------------------------------
+14) more
+Description:
+Displays file content page by page.
+
+Example:
+more file.txt
+
+--------------------------------------------------
+15) grep
+Description:
+Searches for a specific pattern in a file.
+
+Example:
+grep -i "unix" file.txt
+
+--------------------------------------------------
+16) echo
+Description:
+Displays text on terminal.
+
+Example:
+echo Hello
+
+--------------------------------------------------
+17) sort
+Description:
+Sorts contents of a file.
+
+Options:
+-b → Ignore blanks
+-d → Alphanumeric only
+-f → Ignore case
+-r → Reverse order
+-n → Numeric sort
+
+Example:
+sort file.txt
+
+--------------------------------------------------
+CONCLUSION:
+In this experiment, we studied and executed various basic Linux commands. These commands are essential for file handling, directory management, and system interaction in a Linux environment.
+
+==================================================
+END OF EXPERIMENT
+==================================================

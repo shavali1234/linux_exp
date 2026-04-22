@@ -1,0 +1,162 @@
+==================================================
+          FTP SERVER CONFIGURATION (vsftpd)
+==================================================
+
+AIM:
+To install, configure, and troubleshoot an FTP server in Linux.
+
+SOFTWARE USED:
+Ubuntu 20.04 / Oracle VirtualBox
+
+--------------------------------------------------
+PROCEDURE:
+
+STEP 1: Update System
+sudo apt update && sudo apt upgrade -y
+
+--------------------------------------------------
+STEP 2: Install FTP Server
+sudo apt install vsftpd -y
+
+--------------------------------------------------
+STEP 3: Configure vsftpd
+Open config file:
+sudo nano /etc/vsftpd.conf
+
+Modify/add:
+
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+chroot_local_user=YES
+pasv_enable=YES
+pasv_min_port=40000
+pasv_max_port=50000
+
+Save → Ctrl + X → Y → Enter
+
+--------------------------------------------------
+STEP 4: Create FTP User
+sudo adduser ftpuser
+
+Set permissions:
+sudo chown ftpuser:ftpuser /home/ftpuser
+
+--------------------------------------------------
+STEP 5: Restart Service
+sudo systemctl restart vsftpd
+sudo systemctl enable vsftpd
+
+--------------------------------------------------
+STEP 6: Configure Firewall
+sudo ufw allow 20/tcp
+sudo ufw allow 21/tcp
+sudo ufw allow 40000:50000/tcp
+sudo ufw reload
+
+--------------------------------------------------
+STEP 7: Connect to FTP Server
+ftp <server-ip>
+
+Login:
+Username: ftpuser
+Password: ******
+
+--------------------------------------------------
+STEP 8: FTP Commands
+ls              → list files
+put file.txt    → upload file
+get file.txt    → download file
+bye             → exit FTP
+
+--------------------------------------------------
+OPTIONAL: FileZilla (GUI)
+Host: <server-ip>
+Username: ftpuser
+Password: ****
+Port: 21
+
+--------------------------------------------------
+OUTPUT:
+- FTP server installed successfully
+- User login successful
+- File upload/download working
+
+--------------------------------------------------
+ADDITIONAL TROUBLESHOOTING (IMPORTANT)
+
+If FTP is NOT working, check these:
+
+1) Check vsftpd status
+sudo systemctl status vsftpd
+
+If not running:
+sudo systemctl start vsftpd
+
+--------------------------------------------------
+2) Check Port Listening
+sudo netstat -tuln | grep 21
+OR
+sudo ss -tuln | grep 21
+
+--------------------------------------------------
+3) Check Firewall Status
+sudo ufw status
+
+If inactive:
+sudo ufw enable
+
+--------------------------------------------------
+4) Check Configuration Errors
+sudo nano /etc/vsftpd.conf
+
+Common mistakes:
+- Missing write_enable=YES
+- anonymous_enable should be NO
+- chroot not enabled
+
+--------------------------------------------------
+5) Restart After Every Change
+sudo systemctl restart vsftpd
+
+--------------------------------------------------
+6) Check Logs (VERY IMPORTANT)
+sudo tail -f /var/log/vsftpd.log
+
+--------------------------------------------------
+7) Fix Permission Issue
+Sometimes user cannot upload files:
+
+sudo chmod 755 /home/ftpuser
+OR
+sudo chmod -R 777 /home/ftpuser   (for testing only)
+
+--------------------------------------------------
+8) Passive Mode Issue (VERY COMMON)
+If using VirtualBox or NAT:
+
+Add in config:
+pasv_address=<your-ip>
+
+Then restart server.
+
+--------------------------------------------------
+9) Check Network Mode (VirtualBox)
+Use:
+- Bridged Adapter (recommended)
+OR
+- Port forwarding if using NAT
+
+--------------------------------------------------
+10) Test with Localhost First
+ftp 127.0.0.1
+
+If works locally but not externally → network/firewall issue
+
+--------------------------------------------------
+CONCLUSION:
+In this experiment, we successfully installed and configured an FTP server using vsftpd. We also learned how to troubleshoot common issues such as service failure, firewall blocking, and permission errors.
+
+==================================================
+END OF EXPERIMENT
+==================================================

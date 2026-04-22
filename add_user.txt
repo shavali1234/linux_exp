@@ -1,0 +1,128 @@
+==================================================
+                EXPERIMENT NO. 10
+     CREATE USER AND APPLY USER PERMISSIONS
+==================================================
+
+EXPERIMENT NO: 10
+
+AIM:
+To create users and apply user permissions in Linux.
+
+OBJECTIVES:
+1. To create new users and groups.
+2. To assign users to groups.
+3. To manage file ownership and permissions.
+
+SOFTWARE USED:
+Oracle VirtualBox / Ubuntu 20.04
+
+--------------------------------------------------
+THEORY:
+Linux is a multi-user operating system where multiple users can access system resources. Proper user and permission management ensures system security and controlled access to files and directories.
+
+--------------------------------------------------
+PROCEDURE:
+
+1) Create Users and Groups
+
+# useradd user01
+# useradd user02
+# groupadd groupA
+# groupadd groupB
+
+--------------------------------------------------
+2) Check User and Group IDs
+
+Check user ID:
+# id user01
+
+Check group ID:
+# getent group groupA
+
+--------------------------------------------------
+3) Add User to Group
+
+# sudo useradd -g groupA user03
+
+--------------------------------------------------
+4) Create Directory and Files
+
+# mkdir Resources
+# touch file1 file2 file3
+
+--------------------------------------------------
+5) Create File as Specific User
+
+# sudo -u user01 touch file1
+
+--------------------------------------------------
+6) Check File Ownership
+
+# ls -l
+
+--------------------------------------------------
+7) Change File Ownership
+
+Change owner:
+# chown user02 file1
+
+Change group:
+# chown :groupA file1
+
+Change owner and group:
+# chown user02:groupA file2
+
+--------------------------------------------------
+8) Using chgrp Command
+
+# chgrp groupB file1
+
+--------------------------------------------------
+9) Change Ownership Recursively
+
+# chown -R user01:groupA Resources
+
+--------------------------------------------------
+10) File Permissions using chmod
+
+Syntax:
+chmod permissions filename
+
+Examples:
+# chmod 740 file2
+# chmod u=rwx,g=r,o= file2
+
+--------------------------------------------------
+PERMISSION DETAILS:
+
+Access Levels:
+Read (r)    = 4
+Write (w)   = 2
+Execute (x) = 1
+
+User Types:
+User (u)    → Owner
+Group (g)   → Group members
+Others (o)  → All other users
+
+Example:
+chmod 740 file2
+
+Meaning:
+User   → 7 → rwx (4+2+1)
+Group  → 4 → r--
+Others → 0 → ---
+
+--------------------------------------------------
+OUTPUT:
+- Users and groups created successfully.
+- Files created and ownership verified.
+- Permissions applied and tested.
+
+--------------------------------------------------
+CONCLUSION:
+In this experiment, we learned how to create users and groups, assign users to groups, and manage file ownership and permissions using commands like useradd, chown, chgrp, and chmod. These operations are essential for maintaining system security and proper access control in Linux.
+
+==================================================
+END OF EXPERIMENT
+==================================================

@@ -1,0 +1,26 @@
+#!/bin/bash
+
+echo "Enter file name:"
+read file
+
+echo "Enter line number to delete:"
+read line
+
+awk "NR != $line" $file > temp.txt
+mv temp.txt $file
+
+echo "Line deleted successfully."
+
+
+#!/bin/bash
+
+echo "Enter file name:"
+read file
+
+echo "Enter word to delete:"
+read word
+
+grep -v "$word" $file > temp.txt
+mv temp.txt $file
+
+echo "Lines containing the word removed."

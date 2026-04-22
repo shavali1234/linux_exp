@@ -1,0 +1,34 @@
+#!/bin/bash
+
+echo "Enter rows:"
+read r
+echo "Enter columns:"
+read c
+
+echo "Enter Matrix A:"
+for ((i=0;i<r;i++))
+do
+  for ((j=0;j<c;j++))
+  do
+    read A[$i,$j]
+  done
+done
+
+echo "Enter Matrix B:"
+for ((i=0;i<r;i++))
+do
+  for ((j=0;j<c;j++))
+  do
+    read B[$i,$j]
+  done
+done
+
+echo "Result:"
+for ((i=0;i<r;i++))
+do
+  for ((j=0;j<c;j++))
+  do
+    echo -n "$(( ${A[$i,$j]} + ${B[$i,$j]} )) "
+  done
+  echo
+done

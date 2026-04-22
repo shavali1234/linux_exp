@@ -1,0 +1,120 @@
+==================================================
+                EXPERIMENT NO. X
+        INSTALLATION OF LAMP STACK
+==================================================
+
+AIM:
+To install and configure LAMP stack (Linux, Apache, MySQL, PHP) on Ubuntu.
+
+OBJECTIVES:
+1. To install Apache web server.
+2. To install MySQL database server.
+3. To install PHP and integrate it with Apache.
+4. To test web server and database connectivity.
+
+SOFTWARE USED:
+Ubuntu 20.04 / Oracle VirtualBox
+
+--------------------------------------------------
+THEORY:
+LAMP is a software stack used for web development. It consists of:
+L - Linux (Operating System)
+A - Apache (Web Server)
+M - MySQL (Database Management System)
+P - PHP (Server-side scripting language)
+
+--------------------------------------------------
+PROCEDURE:
+
+STEP 1: Update System Packages
+sudo apt update
+
+--------------------------------------------------
+STEP 2: Install Apache Web Server
+sudo apt install apache2 -y
+
+Check status:
+sudo service apache2 status
+
+Check firewall:
+sudo ufw app list
+sudo ufw app info "Apache Full"
+
+Test Apache:
+Open browser → http://localhost
+or http://127.0.0.1
+
+--------------------------------------------------
+STEP 3: Install MySQL
+sudo apt install mysql-server -y
+
+(Optional Security Setup)
+sudo mysql_secure_installation
+
+--------------------------------------------------
+STEP 4: Install PHP
+sudo apt install php libapache2-mod-php php-mysql -y
+
+--------------------------------------------------
+STEP 5: Configure Apache for PHP
+
+Edit configuration file:
+sudo nano /etc/apache2/mods-enabled/dir.conf
+
+Modify to:
+<IfModule mod_dir.c>
+    DirectoryIndex index.php index.html index.cgi index.pl index.xhtml
+</IfModule>
+
+Save and exit (CTRL + X → Y → ENTER)
+
+--------------------------------------------------
+STEP 6: Restart Apache
+sudo systemctl restart apache2
+
+--------------------------------------------------
+STEP 7: Test PHP
+
+Create test file:
+sudo nano /var/www/html/info.php
+
+Add code:
+<?php
+phpinfo();
+?>
+
+Open browser:
+http://127.0.0.1/info.php
+
+--------------------------------------------------
+STEP 8: Test MySQL Connection
+
+Create file:
+sudo nano /var/www/html/dbtest.php
+
+Add code:
+<?php
+$conn = new mysqli("localhost", "username", "password", "database_name");
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+echo "Database connection successful!";
+?>
+
+Open browser:
+http://127.0.0.1/dbtest.php
+
+--------------------------------------------------
+OUTPUT:
+- Apache default page displayed successfully.
+- PHP info page displayed.
+- Database connection established.
+
+--------------------------------------------------
+CONCLUSION:
+In this experiment, we successfully installed and configured the LAMP stack on Ubuntu. Apache, MySQL, and PHP were integrated properly, and the system was tested using browser-based scripts. LAMP provides a powerful environment for web application development.
+
+==================================================
+END OF EXPERIMENT
+==================================================

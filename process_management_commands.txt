@@ -1,0 +1,144 @@
+==================================================
+                EXPERIMENT NO. 4
+        PROCESS MANAGEMENT COMMANDS (LINUX)
+==================================================
+
+EXPERIMENT NO: 4
+
+AIM:
+To study Linux process management commands.
+
+OBJECTIVES:
+1. To understand and use process management commands in Linux.
+
+SOFTWARE USED:
+Ubuntu
+
+--------------------------------------------------
+THEORY:
+Process management in Linux involves handling running programs (processes). Linux provides various commands to monitor, control, and manage system processes efficiently.
+
+--------------------------------------------------
+PROCEDURE:
+1. Open the terminal in Ubuntu.
+2. Execute various process management commands.
+3. Observe the output and behavior of processes.
+
+--------------------------------------------------
+COMMANDS AND OUTPUT:
+
+1) ps
+Description:
+Displays currently running processes.
+
+Example:
+ps
+
+--------------------------------------------------
+2) top
+Description:
+Displays real-time running processes dynamically.
+
+Example:
+top
+
+--------------------------------------------------
+3) bg
+Description:
+Moves a suspended process to the background.
+
+Example:
+bg
+
+--------------------------------------------------
+4) pidof
+Description:
+Displays the Process ID (PID) of a running program.
+
+Example:
+pidof firefox
+
+--------------------------------------------------
+5) kill
+Description:
+Terminates a running process using PID.
+
+Example:
+kill 1234
+
+--------------------------------------------------
+6) df -h
+Description:
+Displays disk usage in human-readable format.
+
+Example:
+df -h
+
+--------------------------------------------------
+7) free -m / free -g
+Description:
+Displays memory usage in MB and GB.
+
+Examples:
+free -m
+free -g
+
+--------------------------------------------------
+8) ps afx
+Description:
+Displays process hierarchy in tree format.
+
+Example:
+ps afx
+
+--------------------------------------------------
+9) pstree
+Description:
+Shows running processes in a tree structure.
+
+Example:
+pstree
+
+--------------------------------------------------
+10) renice
+Description:
+Changes priority of a running process.
+
+Example:
+renice 10 -p 1234
+
+--------------------------------------------------
+11) Environment Variables
+Description:
+Displays system environment variables.
+
+Examples:
+echo $USER    → Shows username
+echo $HOME    → Shows home directory
+echo $OSTYPE  → Shows OS type
+echo $PATH    → Shows executable paths
+echo $SHELL   → Shows current shell
+
+--------------------------------------------------
+12) fg
+Description:
+Brings a background process to the foreground.
+
+Example:
+fg
+
+--------------------------------------------------
+13) chmod
+Description:
+Changes file permissions.
+
+Example:
+chmod 755 file.txt
+
+--------------------------------------------------
+CONCLUSION:
+In this experiment, we studied various Linux process management commands. These commands help in monitoring, controlling, and managing processes, memory, and system resources effectively.
+
+==================================================
+END OF EXPERIMENT
+==================================================

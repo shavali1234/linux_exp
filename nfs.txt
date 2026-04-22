@@ -1,0 +1,175 @@
+==================================================
+              NFS SERVER CONFIGURATION
+==================================================
+
+AIM:
+To install, configure, and test NFS (Network File System) in Linux.
+
+SOFTWARE USED:
+Ubuntu 20.04 / Oracle VirtualBox
+
+--------------------------------------------------
+THEORY:
+NFS (Network File System) allows a system to share directories and files with others over a network. It enables multiple users to access shared data as if it were stored locally.
+
+--------------------------------------------------
+PROCEDURE:
+
+STEP 1: Install NFS Server
+
+For Ubuntu/Debian:
+sudo apt update
+sudo apt install nfs-kernel-server -y
+
+For RHEL/CentOS:
+sudo yum install nfs-utils -y
+
+--------------------------------------------------
+STEP 2: Create Shared Directory
+
+sudo mkdir -p /mnt/nfs_share
+
+Set permissions:
+sudo chown -R nobody:nogroup /mnt/nfs_share
+sudo chmod -R 777 /mnt/nfs_share
+
+--------------------------------------------------
+STEP 3: Configure NFS Exports
+
+Open file:
+sudo nano /etc/exports
+
+Add line:
+/mnt/nfs_share 192.168.1.0/24(rw,sync,no_subtree_check)
+
+Save and exit.
+
+Apply changes:
+sudo exportfs -rav
+
+--------------------------------------------------
+STEP 4: Start and Enable NFS Service
+
+sudo systemctl enable nfs-server
+sudo systemctl start nfs-server
+sudo systemctl status nfs-server
+
+Restart if needed:
+sudo systemctl restart nfs-server
+
+--------------------------------------------------
+STEP 5: Configure Firewall
+
+Ubuntu:
+sudo ufw allow from 192.168.1.0/24 to any port nfs
+
+CentOS/RHEL:
+sudo firewall-cmd --permanent --add-service=nfs
+sudo firewall-cmd --reload
+
+--------------------------------------------------
+STEP 6: Install NFS Client
+
+Ubuntu:
+sudo apt install nfs-common -y
+
+CentOS/RHEL:
+sudo yum install nfs-utils -y
+
+--------------------------------------------------
+STEP 7: Mount NFS Share (Client Side)
+
+Create mount point:
+sudo mkdir -p /mnt/nfs_client
+
+Mount directory:
+sudo mount 192.168.1.100:/mnt/nfs_share /mnt/nfs_client
+
+Check:
+df -h
+
+--------------------------------------------------
+STEP 8: Make Mount Permanent
+
+Edit file:
+sudo nano /etc/fstab
+
+Add:
+/mnt/nfs_share 192.168.1.100:/mnt/nfs_client nfs defaults 0 0
+
+Apply:
+sudo mount -a
+
+--------------------------------------------------
+VERIFICATION:
+
+On Server:
+sudo exportfs -v
+
+On Client:
+mount | grep nfs
+
+--------------------------------------------------
+OUTPUT:
+- NFS server installed successfully
+- Shared directory accessible on client
+- Files can be read/write from client machine
+
+--------------------------------------------------
+TROUBLESHOOTING (VERY IMPORTANT)
+
+1) Check NFS Service Status
+sudo systemctl status nfs-server
+
+--------------------------------------------------
+2) Check Export List
+sudo exportfs -v
+
+--------------------------------------------------
+3) Check Network Connectivity
+ping 192.168.1.100
+
+--------------------------------------------------
+4) Check Open Ports
+sudo netstat -tuln | grep nfs
+OR
+sudo ss -tuln | grep 2049
+
+--------------------------------------------------
+5) Check Firewall
+sudo ufw status
+
+--------------------------------------------------
+6) Permission Issue Fix
+sudo chmod -R 777 /mnt/nfs_share
+
+--------------------------------------------------
+7) Restart Services
+sudo systemctl restart nfs-server
+
+--------------------------------------------------
+8) Check Client Mount Errors
+sudo mount -v 192.168.1.100:/mnt/nfs_share /mnt/nfs_client
+
+--------------------------------------------------
+9) VirtualBox Network Issue
+Use:
+- Bridged Adapter (recommended)
+OR
+- Proper NAT Port Forwarding
+
+--------------------------------------------------
+10) Test Locally on Server
+sudo mount -t nfs localhost:/mnt/nfs_share /mnt
+
+--------------------------------------------------
+11) Check Logs
+sudo journalctl -xe
+
+--------------------------------------------------
+CONCLUSION:
+In this experiment, we successfully installed and configured an NFS server and client. We learned how to share directories over a network and troubleshoot common issues such as permissions, firewall settings, and network connectivity.
+
+==================================================
+END OF EXPERIMENT
+==================================================

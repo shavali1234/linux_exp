@@ -1,0 +1,102 @@
+==================================================
+                EXPERIMENT NO. 3
+        NETWORKING COMMANDS IN LINUX
+==================================================
+
+EXPERIMENT NO: 3
+
+AIM:
+To study networking commands in Linux.
+
+OBJECTIVES:
+1. To understand and apply networking commands in Linux.
+
+SOFTWARE USED:
+Oracle VirtualBox / Ubuntu 20.04
+
+--------------------------------------------------
+THEORY:
+Networking commands in Linux are used to configure, troubleshoot, and monitor network connections. These commands help users check IP addresses, test connectivity, and analyze network performance.
+
+--------------------------------------------------
+COMMANDS:
+
+1) ifconfig
+Description:
+Displays and configures network interfaces.
+
+Examples:
+ifconfig      → Displays active network interfaces
+ifconfig -a   → Displays all interfaces (active and inactive)
+
+--------------------------------------------------
+2) mtu
+Description:
+MTU (Maximum Transmission Unit) defines the size of the largest packet that can be transmitted.
+
+Example:
+ifconfig eth0 mtu 1400
+→ Sets MTU size to 1400 for interface eth0
+
+--------------------------------------------------
+3) ping
+Description:
+Checks connectivity between two systems by sending ICMP packets.
+
+Example:
+ping google.com
+→ Checks internet connectivity
+
+--------------------------------------------------
+4) netstat
+Description:
+Displays network connections, routing tables, and interface statistics.
+
+Examples:
+netstat -a    → Shows all connections
+netstat -t    → Shows TCP connections
+netstat -u    → Shows UDP connections
+netstat -l    → Shows listening ports
+netstat -tuln → Shows all listening ports numerically
+
+--------------------------------------------------
+5) traceroute
+Description:
+Displays the path taken by packets to reach a destination.
+
+Example:
+traceroute google.com
+
+--------------------------------------------------
+6) hostname
+Description:
+Displays or sets the system hostname.
+
+Example:
+hostname
+
+--------------------------------------------------
+7) nslookup
+Description:
+Used to query DNS and find IP address of a domain.
+
+Example:
+nslookup google.com
+
+--------------------------------------------------
+8) ip command
+Description:
+Modern replacement for ifconfig, used to show/manage networking.
+
+Examples:
+ip a        → Show IP address
+ip link     → Show interfaces
+ip route    → Show routing table
+
+--------------------------------------------------
+CONCLUSION:
+In this experiment, we studied various networking commands in Linux. These commands are useful for checking connectivity, managing network interfaces, and troubleshooting network-related issues.
+
+==================================================
+END OF EXPERIMENT
+==================================================
