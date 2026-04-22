@@ -1,0 +1,17 @@
+#!/bin/bash
+
+echo "Enter 1st No.:"
+read n1
+echo "Enter 2nd No.:"
+read n2
+
+echo "Before Swapping the numbers are:"
+echo "Number1 = $n1"
+echo "Number2 = $n2"
+
+temp=$n1
+n1=$n2
+n2=$temp
+echo "After Swapping the numbers are:"
+echo "Number1 = $n1"
+echo "Number2 = $n2"
